@@ -2,7 +2,7 @@
 const CACHE = 'sci9-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './play.css', './fonts/tajawal.css', './js/app.js', './js/data.js', './js/kit.js', './js/lessonapp.js', './js/quakes9.js', './js/fault9.js', './js/chapx9.js', './js/nafes.js', './js/practice.js', './js/play.js', './js/sims9.js', './js/lessons9.js', './js/models4.js', './js/models6a.js', './js/models9.js', './js/three.module.min.js', './js/addons/controls/OrbitControls.js', './js/offline.js', './precache.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(CACHE.replace(/v\d+$/, '')) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   e.respondWith(caches.match(r, { ignoreSearch: true }).then(hit => hit || fetch(r).then(res => {
