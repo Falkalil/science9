@@ -1,6 +1,6 @@
 // نموذج الصدوع ثلاثي الأبعاد (من الدرس التجريبي «الزلازل»)
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import * as THREE from './three.module.min.js';
+import { OrbitControls } from './addons/controls/OrbitControls.js';
 let box = null, RZ = false;
 function fallback(msg) {
   const d = document.createElement('div'); d.className = 'fallback';
